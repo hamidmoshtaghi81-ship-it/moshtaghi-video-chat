@@ -1,1 +1,70 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تماس تصویری مشتاقی</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090710;color:#fff;font-family:Tahoma,Arial}
+header{text-align:center;padding:25px;background:#151020;border-bottom:1px solid #792cff}
+h1{color:#c18aff;font-size:25px}
+.logo{font-size:48px}
+main{padding:18px;max-width:500px;margin:auto}
+.panel{background:#171321;border:1px solid #6425a5;border-radius:20px;padding:18px;margin:16px 0}
+video{width:100%;height:260px;object-fit:cover;background:#080610;border-radius:15px}
+button{border:0;border-radius:13px;padding:14px;color:white;font-size:16px;background:linear-gradient(100deg,#7025e8,#c02dba);margin:5px;width:100%}
+input{width:100%;padding:14px;border-radius:12px;background:#090710;color:white;border:1px solid #7542a9;margin:8px 0}
+#messages{height:150px;overflow:auto;background:#0b0911;padding:10px;border-radius:12px}
+footer{text-align:center;color:#8f829f;padding:20px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">💜</div>
+<h1>تماس تصویری مشتاقی</h1>
+<p>MOSHTAGHI VIDEO CHAT</p>
+</header>
+<main>
+<div class="panel">
+<h3>🎥 تماس تصویری تصادفی</h3>
+<video id="camera" autoplay muted playsinline></video>
+<button onclick="startCamera()">فعال کردن دوربین</button>
+<button onclick="alert('اتصال به سرور تماس در مرحله بعد راه‌اندازی می‌شود')">🔍 پیدا کردن مخاطب</button>
+<button onclick="stopCamera()">قطع دوربین</button>
+</div>
+<div class="panel">
+<h3>💬 گفتگوی آنلاین</h3>
+<div id="messages">به تماس تصویری مشتاقی خوش آمدید 💜</div>
+<input id="message" placeholder="پیام خود را بنویسید">
+<button onclick="sendMessage()">ارسال پیام</button>
+</div>
+</main>
+<footer>© Moshtaghi Video Chat</footer>
+<script>
+let stream;
+async function startCamera(){
+try{
+stream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});
+document.getElementById('camera').srcObject=stream;
+}catch(e){alert('دسترسی دوربین و میکروفون داده نشد');}
+}
+function stopCamera(){
+if(stream)stream.getTracks().forEach(t=>t.stop());
+document.getElementById('camera').srcObject=null;
+}
+function sendMessage(){
+let i=document.getElementById('message');
+if(!i.value.trim())return;
+let m=document.getElementById('messages');
+let p=document.createElement('p');
+p.textContent='👤 '+i.value;
+m.appendChild(p);
+i.value='';
+m.scrollTop=m.scrollHeight;
+}
+</script>
+</body>
+</html>
+
